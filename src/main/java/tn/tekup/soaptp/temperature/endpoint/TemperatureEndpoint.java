@@ -22,44 +22,77 @@ public class TemperatureEndpoint {
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "CelsiusToFahrenheitRequest")
     @ResponsePayload
-    public TemperatureResponse celsiusToFahrenheit(@RequestPayload TemperatureRequest request) {
-        TemperatureResponse response = new TemperatureResponse();
-        response.setResult(temperatureService.celsiusToFahrenheit(request.getValue()));
+    public CelsiusToFahrenheitResponse celsiusToFahrenheit(@RequestPayload CelsiusToFahrenheitRequest request) {
+        CelsiusToFahrenheitResponse response = new CelsiusToFahrenheitResponse();
+        response.setResult(temperatureService.celsiusToFahrenheit(request.getCelsius()));
         return response;
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "FahrenheitToCelsiusRequest")
     @ResponsePayload
-    public TemperatureResponse fahrenheitToCelsius(@RequestPayload TemperatureRequest request) {
-        TemperatureResponse response = new TemperatureResponse();
-        response.setResult(temperatureService.fahrenheitToCelsius(request.getValue()));
+    public FahrenheitToCelsiusResponse fahrenheitToCelsius(@RequestPayload FahrenheitToCelsiusRequest request) {
+        FahrenheitToCelsiusResponse response = new FahrenheitToCelsiusResponse();
+        response.setResult(temperatureService.fahrenheitToCelsius(request.getFahrenheit()));
         return response;
     }
 
     @PayloadRoot(namespace = NAMESPACE_URI, localPart = "CelsiusToKelvinRequest")
     @ResponsePayload
-    public TemperatureResponse celsiusToKelvin(@RequestPayload TemperatureRequest request) {
-        TemperatureResponse response = new TemperatureResponse();
-        response.setResult(temperatureService.celsiusToKelvin(request.getValue()));
+    public CelsiusToKelvinResponse celsiusToKelvin(@RequestPayload CelsiusToKelvinRequest request) {
+        CelsiusToKelvinResponse response = new CelsiusToKelvinResponse();
+        response.setResult(temperatureService.celsiusToKelvin(request.getCelsius()));
         return response;
     }
 }
 
 
-@XmlRootElement(namespace = "http://tekup.tn/temperature")
 @XmlAccessorType(XmlAccessType.FIELD)
-class TemperatureRequest {
-    @XmlElement(namespace = "http://tekup.tn/temperature")
-    private double value;
-    public double getValue() { return value; }
-    public void setValue(double value) { this.value = value; }
-}
-
-@XmlRootElement(namespace = "http://tekup.tn/temperature")
-@XmlAccessorType(XmlAccessType.FIELD)
-class TemperatureResponse {
+class TemperatureResult {
     @XmlElement(namespace = "http://tekup.tn/temperature")
     private double result;
+
     public double getResult() { return result; }
     public void setResult(double result) { this.result = result; }
 }
+
+@XmlRootElement(name = "CelsiusToFahrenheitRequest", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class CelsiusToFahrenheitRequest {
+    @XmlElement(namespace = "http://tekup.tn/temperature")
+    private double celsius;
+
+    public double getCelsius() { return celsius; }
+    public void setCelsius(double celsius) { this.celsius = celsius; }
+}
+
+@XmlRootElement(name = "CelsiusToFahrenheitResponse", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class CelsiusToFahrenheitResponse extends TemperatureResult {}
+
+@XmlRootElement(name = "FahrenheitToCelsiusRequest", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class FahrenheitToCelsiusRequest {
+    @XmlElement(namespace = "http://tekup.tn/temperature")
+    private double fahrenheit;
+
+    public double getFahrenheit() { return fahrenheit; }
+    public void setFahrenheit(double fahrenheit) { this.fahrenheit = fahrenheit; }
+}
+
+@XmlRootElement(name = "FahrenheitToCelsiusResponse", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class FahrenheitToCelsiusResponse extends TemperatureResult {}
+
+@XmlRootElement(name = "CelsiusToKelvinRequest", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class CelsiusToKelvinRequest {
+    @XmlElement(namespace = "http://tekup.tn/temperature")
+    private double celsius;
+
+    public double getCelsius() { return celsius; }
+    public void setCelsius(double celsius) { this.celsius = celsius; }
+}
+
+@XmlRootElement(name = "CelsiusToKelvinResponse", namespace = "http://tekup.tn/temperature")
+@XmlAccessorType(XmlAccessType.FIELD)
+class CelsiusToKelvinResponse extends TemperatureResult {}
