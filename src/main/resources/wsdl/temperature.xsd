@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://tekup.tn/temperature"
+           xmlns:tns="http://tekup.tn/temperature"
+           elementFormDefault="qualified">
+
+    <!-- CelsiusToFahrenheit -->
+    <xs:element name="CelsiusToFahrenheitRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="celsius" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CelsiusToFahrenheitResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="result" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- FahrenheitToCelsius -->
+    <xs:element name="FahrenheitToCelsiusRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="fahrenheit" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="FahrenheitToCelsiusResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="result" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+    <!-- CelsiusToKelvin -->
+    <xs:element name="CelsiusToKelvinRequest">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="celsius" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+    <xs:element name="CelsiusToKelvinResponse">
+        <xs:complexType>
+            <xs:sequence>
+                <xs:element name="result" type="xs:double"/>
+            </xs:sequence>
+        </xs:complexType>
+    </xs:element>
+
+</xs:schema>
